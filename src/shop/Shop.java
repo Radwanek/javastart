@@ -50,7 +50,7 @@ public class Shop {
         if (answer.equalsIgnoreCase("yes")) {
             System.out.println("For how many people?");
             int people = sc.nextInt();
-            if (people <=0){
+            if (people ==0){
                 System.out.println("Błąd cholero nie dziel przez zero");
             }else {
             double priceForEach = Calculator.div(finalPrice, people);

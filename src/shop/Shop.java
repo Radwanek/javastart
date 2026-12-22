@@ -6,14 +6,16 @@ import java.util.Scanner;
 public class Shop {
 
     private Scanner sc = new Scanner(System.in);
+    private String name;
+    private int age;
+    private static final double DISCOUNT = 0.1;
+    String shopName = "Divided Spendings";
 
     public void welcome() {
-        String shopName = "Divided Spendings";
-
         System.out.println("Type your name:");
-        String name = sc.nextLine();
+        name = sc.nextLine();
         System.out.println("Type your age:");
-        String age = sc.nextLine();
+        age = sc.nextInt();
         System.out.println("Welcome in shop: " + shopName);
         System.out.println("Hello " + name + " " + age);
     }
@@ -25,17 +27,50 @@ public class Shop {
         StringBuilder bill = new StringBuilder();
         double summary = 0;
         for (int i = 0; i < products.length; i++) {
+            i = checkAge(i);
             System.out.println("Type amount of " + products[i]);
-            int amount = sc.nextInt();
+            int amount = checkAmount(i);
             Double productPrice = Calculator.mul(prices[i], amount);
             bill.append("%s %d * %.2f = %.2f %n".formatted(products[i], amount, prices[i], productPrice));
+            summary = Calculator.add(summary, productPrice);
 
-            summary += productPrice;
         }
-        System.out.println("Here's the bill");
-        bill.append("Total %.2f %n".formatted(summary));
+        double finalPrice = checkDiscount(summary);
+        System.out.println("Here's Your final bill");
+        bill.append("Total %.2f %n".formatted(finalPrice));
         System.out.println(bill);
 
+    }
+
+    private static double checkDiscount(double summary) {
+        double finalPrice = summary;
+        if (summary > 100) {
+            System.out.println("Your total: " + summary + " is above 100 You will get 10% discount at the end");
+            finalPrice = Calculator.sub(finalPrice,Calculator.mul(finalPrice, DISCOUNT));
+        }
+        return finalPrice;
+    }
+
+    private int checkAmount(int i) {
+        boolean askAgain = true;
+        int amount;
+        do {
+            amount = sc.nextInt();
+            if (amount < 0) {
+                System.out.println("Please enter valid amount of product " + products[i]);
+            } else {
+                askAgain = false;
+            }
+        } while (askAgain);
+        return amount;
+    }
+
+    private int checkAge(int i) {
+        if (age < 18 && i == 2) {
+            System.out.println("You are too young to buy beer");
+            i++;
+        }
+        return i;
     }
 }
 

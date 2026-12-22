@@ -39,14 +39,32 @@ public class Shop {
         System.out.println("Here's Your final bill");
         bill.append("Total %.2f %n".formatted(finalPrice));
         System.out.println(bill);
+        billSplitCheck(finalPrice);
+        System.out.println("Thank you");
+    }
 
+    private void billSplitCheck(double finalPrice) {
+        System.out.println("Do you want to split the bill? Type yes or no");
+        sc.nextLine();
+        String answer = sc.nextLine();
+        if (answer.equalsIgnoreCase("yes")) {
+            System.out.println("For how many people?");
+            int people = sc.nextInt();
+            if (people <=0){
+                System.out.println("Błąd cholero nie dziel przez zero");
+            }else {
+            double priceForEach = Calculator.div(finalPrice, people);
+            System.out.println("Your diveded bill for: " + people + " people, equals %.2f for each one of you"
+                    .formatted(priceForEach));
+        }
+        }
     }
 
     private static double checkDiscount(double summary) {
         double finalPrice = summary;
         if (summary > 100) {
             System.out.println("Your total: " + summary + " is above 100 You will get 10% discount at the end");
-            finalPrice = Calculator.sub(finalPrice,Calculator.mul(finalPrice, DISCOUNT));
+            finalPrice = Calculator.sub(finalPrice, Calculator.mul(finalPrice, DISCOUNT));
         }
         return finalPrice;
     }

@@ -8,8 +8,10 @@ public class Calculator {
          return a-b;
     }
     static Double mul(double a, double b) {
-
          return a*b;
+    }
+    static Double div(double a, double b) {
+         return a/b;
     }
 
 }

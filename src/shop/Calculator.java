@@ -1,6 +1,6 @@
-package Shop;
+package shop;
 
-public class calculator {
+public class Calculator {
      static Double add(double a, double b) {
             return a+b;
     }
@@ -8,6 +8,7 @@ public class calculator {
          return a-b;
     }
     static Double mul(double a, double b) {
+
          return a*b;
     }
 

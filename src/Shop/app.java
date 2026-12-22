@@ -1,8 +1,8 @@
 package Shop;
 
-public class App {
+public class app {
     public static void main(String[] args) {
-        Shop shop = new Shop();
+        shop shop = new shop();
         shop.welcome();
     }
 }

@@ -1,10 +1,8 @@
 package shop;
 
-import java.nio.charset.StandardCharsets;
 import java.util.Scanner;
 
 public class Shop {
-
     private Scanner sc = new Scanner(System.in);
     private String name;
     private int age;
@@ -14,8 +12,10 @@ public class Shop {
     public void welcome() {
         System.out.println("Type your name:");
         name = sc.nextLine();
+
         System.out.println("Type your age:");
         age = sc.nextInt();
+
         System.out.println("Welcome in shop: " + shopName);
         System.out.println("Hello " + name + " " + age);
     }
@@ -26,11 +26,12 @@ public class Shop {
     public void printBill() {
         StringBuilder bill = new StringBuilder();
         double summary = 0;
+
         for (int i = 0; i < products.length; i++) {
             i = checkAge(i);
             System.out.println("Type amount of " + products[i]);
             int amount = checkAmount(i);
-            Double productPrice = Calculator.mul(prices[i], amount);
+            Double productPrice = Calculator.multiply(prices[i], amount);
             bill.append("%s %d * %.2f = %.2f %n".formatted(products[i], amount, prices[i], productPrice));
             summary = Calculator.add(summary, productPrice);
 
@@ -47,31 +48,35 @@ public class Shop {
         System.out.println("Do you want to split the bill? Type yes or no");
         sc.nextLine();
         String answer = sc.nextLine();
+
         if (answer.equalsIgnoreCase("yes")) {
             System.out.println("For how many people?");
             int people = sc.nextInt();
-            if (people ==0){
+            if (people == 0) {
                 System.out.println("Błąd cholero nie dziel przez zero");
-            }else {
-            double priceForEach = Calculator.div(finalPrice, people);
-            System.out.println("Your diveded bill for: " + people + " people, equals %.2f for each one of you"
-                    .formatted(priceForEach));
-        }
+            } else {
+                double priceForEach = Calculator.divide(finalPrice, people);
+                System.out.println("Your diveded bill for: " + people + " people, equals %.2f for each one of you"
+                        .formatted(priceForEach));
+            }
         }
     }
 
     private static double checkDiscount(double summary) {
         double finalPrice = summary;
+
         if (summary > 100) {
             System.out.println("Your total: " + summary + " is above 100 You will get 10% discount at the end");
-            finalPrice = Calculator.sub(finalPrice, Calculator.mul(finalPrice, DISCOUNT));
+            finalPrice = Calculator.substract(finalPrice, Calculator.multiply(finalPrice, DISCOUNT));
         }
+
         return finalPrice;
     }
 
     private int checkAmount(int i) {
         boolean askAgain = true;
         int amount;
+
         do {
             amount = sc.nextInt();
             if (amount < 0) {
@@ -80,6 +85,7 @@ public class Shop {
                 askAgain = false;
             }
         } while (askAgain);
+
         return amount;
     }
 
@@ -88,6 +94,7 @@ public class Shop {
             System.out.println("You are too young to buy beer");
             i++;
         }
+
         return i;
     }
 }

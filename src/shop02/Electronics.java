@@ -1,7 +1,7 @@
 package shop02;
 
 public class Electronics extends Product {
-    int warranty;
+    private int warranty;
 
     Electronics(String name, double price, String category, int warranty) {
         super(name, price, category);
@@ -15,9 +15,5 @@ public class Electronics extends Product {
 
     public int getWarranty() {
         return warranty;
-    }
-
-    public void setWarranty(int warranty) {
-        this.warranty = warranty;
     }
 }

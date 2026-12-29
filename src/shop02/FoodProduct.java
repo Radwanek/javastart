@@ -3,7 +3,7 @@ package shop02;
 import java.time.LocalDate;
 
 public class FoodProduct extends Product {
-    LocalDate expiryDate;
+    private LocalDate expiryDate;
 
     public FoodProduct(String name, double price, String category, LocalDate expiryDate) {
         super(name, price, category);
@@ -12,9 +12,8 @@ public class FoodProduct extends Product {
 
     @Override
     public void getDescription() {
-        System.out.println("Product " + getName() + " " + getName() + " " + "Product" + getName() + " " + getPrice() + " "
+        System.out.println("Product " + getName() + " " + getPrice() + " "
                 + getCategory() + " " + getExpiryDate());
-
     }
 
     public LocalDate getExpiryDate() {

@@ -1,20 +1,19 @@
 package shop;
 
 public class Calculator {
-    static Double add(double a, double b) {
+    static double add(double a, double b) {
         return a + b;
     }
 
-    static Double substract(double a, double b) {
+    static double substract(double a, double b) {
         return a - b;
     }
 
-    static Double multiply(double a, double b) {
+    static double multiply(double a, double b) {
         return a * b;
     }
 
-    static Double divide(double a, double b) {
+    static double divide(double a, double b) {
         return a / b;
     }
-
 }

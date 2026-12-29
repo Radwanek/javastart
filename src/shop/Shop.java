@@ -28,10 +28,12 @@ public class Shop {
         double summary = 0;
 
         for (int i = 0; i < products.length; i++) {
-            i = checkAge(i);
+            if (checkAge(i)) {
+                continue;
+            }
             System.out.println("Type amount of " + products[i]);
             int amount = checkAmount(i);
-            Double productPrice = Calculator.multiply(prices[i], amount);
+            double productPrice = Calculator.multiply(prices[i], amount);
             bill.append("%s %d * %.2f = %.2f %n".formatted(products[i], amount, prices[i], productPrice));
             summary = Calculator.add(summary, productPrice);
 
@@ -52,12 +54,11 @@ public class Shop {
         if (answer.equalsIgnoreCase("yes")) {
             System.out.println("For how many people?");
             int people = sc.nextInt();
-            if (people == 0) {
+            if (people <= 0) {
                 System.out.println("Błąd cholero nie dziel przez zero");
             } else {
                 double priceForEach = Calculator.divide(finalPrice, people);
-                System.out.println("Your diveded bill for: " + people + " people, equals %.2f for each one of you"
-                        .formatted(priceForEach));
+                System.out.println("Your diveded bill for: " + people + " people, equals %.2f for each one of you".formatted(priceForEach));
             }
         }
     }
@@ -89,13 +90,11 @@ public class Shop {
         return amount;
     }
 
-    private int checkAge(int i) {
-        if (age < 18 && i == 2) {
+    private boolean checkAge(int i) {
+        if (age < 18 && products[i].equals("Piwo")) {
             System.out.println("You are too young to buy beer");
-            i++;
-        }
-
-        return i;
+            return true;
+        } else return false;
     }
 }
 

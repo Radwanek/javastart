@@ -2,7 +2,7 @@ package zl04;
 
 public class WeatherStation {
     private String name;
-    private double[] temperatures = new double[MAXREADINGS];
+    private Double[] temperatures = new Double[MAXREADINGS];
     private int readerCounter;
     private static final int MAXREADINGS = 7;
 
@@ -11,28 +11,31 @@ public class WeatherStation {
     }
 
     public boolean addReading(double temp) {
-
+        Double valueToInsert = temp;
         if (temp < -50 || temp > 50) {
             System.out.println("Temp " + temp + " out of range");
             return false;
-        } else if (readerCounter < MAXREADINGS) {
-            temperatures[readerCounter] = temp;
-            readerCounter++;
-        } else {
-            for (int i = 0; i < MAXREADINGS - 1; i++) {
-                temperatures[i] = temperatures[i + 1];
-            }
-            temperatures[MAXREADINGS - 1] = temp;
         }
-        return true;
-    }
+            for (int i = MAXREADINGS-1; i >= 0; i--) {
+                Double previous = temperatures[i];
+                temperatures[i] = valueToInsert;
+                if (previous==null){
+                    break;
+                }
+                valueToInsert=previous;
+            }
+            if (readerCounter<MAXREADINGS){
+                readerCounter++;
+            }
+            return true;
+        }
 
     public double getAverageOfTemperatures() {
         if (readerCounter == 0) {
             return 0.0;
         }
-        double sumOfTemps = 0;
-        for (int i = 0; i < readerCounter; i++) {
+        Double sumOfTemps = 0.0;
+        for (int i = MAXREADINGS-readerCounter; i < MAXREADINGS; i++) {
             sumOfTemps += temperatures[i];
         }
         return sumOfTemps / readerCounter;
@@ -42,8 +45,8 @@ public class WeatherStation {
         if (readerCounter == 0) {
             return 0.0;
         }
-        double maxTempRead = temperatures[0];
-        for (int i = 0; i < readerCounter; i++) {
+        Double maxTempRead = temperatures[MAXREADINGS-readerCounter];
+        for (int i = MAXREADINGS-readerCounter; i < MAXREADINGS; i++) {
             if (temperatures[i] > maxTempRead) {
                 maxTempRead = temperatures[i];
             }
@@ -56,7 +59,7 @@ public class WeatherStation {
             return 0;
         }
         int freezingDaysCounter = 0;
-        for (int i = 0; i < readerCounter; i++) {
+        for (int i = MAXREADINGS-readerCounter; i < MAXREADINGS; i++) {
             if (temperatures[i] < 0) {
                 freezingDaysCounter++;
             }
@@ -71,7 +74,7 @@ public class WeatherStation {
         StringBuilder raport = new StringBuilder();
         raport.append(name)
                 .append(" ");
-        for (int i = 0; i < readerCounter; i++) {
+        for (int i = MAXREADINGS-readerCounter; i < MAXREADINGS; i++) {
             raport.append(temperatures[i]).append(" ");
         }
         raport.append("Średnia: %.2f".formatted(getAverageOfTemperatures()))

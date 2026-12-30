@@ -3,18 +3,18 @@ package zl04;
 public class WeatherStation {
     private String name;
     private double[] temperatures = new double[MAXREADINGS];
-    private static int readerCounter;
+    private int readerCounter;
     private static final int MAXREADINGS = 7;
 
     public WeatherStation(String name) {
         this.name = name;
     }
 
-    public void addReading(double temp) {
+    public boolean addReading(double temp) {
 
         if (temp < -50 || temp > 50) {
-            System.out.println("Temp out of range");
-            return;
+            System.out.println("Temp " + temp + " out of range");
+            return false;
         } else if (readerCounter < MAXREADINGS) {
             temperatures[readerCounter] = temp;
             readerCounter++;
@@ -24,6 +24,7 @@ public class WeatherStation {
             }
             temperatures[MAXREADINGS - 1] = temp;
         }
+        return true;
     }
 
     public double getAverageOfTemperatures() {
@@ -50,29 +51,36 @@ public class WeatherStation {
         return maxTempRead;
     }
 
-    public int freezingDays() {
+    public int getFreezingDays() {
         if (readerCounter == 0) {
             return 0;
         }
         int freezingDaysCounter = 0;
         for (int i = 0; i < readerCounter; i++) {
-            if (temperatures[i] <= 0){
+            if (temperatures[i] < 0) {
                 freezingDaysCounter++;
             }
         }
         return freezingDaysCounter;
     }
 
-    public void getTemperatureRapot(){
-        System.out.print(name+": ");
-        for (int i = 0; i < temperatures.length; i++) {
-            System.out.print(temperatures[i]+" ");
+    public String getTemperatureRapot() {
+        if (readerCounter==0){
+            return name+ " brak pomiarow";
         }
-        System.out.print(",średnia: " + getAverageOfTemperatures());
-        System.out.print(",najcieplej: " + getMaxTemperature());
-
+        StringBuilder raport = new StringBuilder();
+        raport.append(name)
+                .append(" ");
+        for (int i = 0; i < readerCounter; i++) {
+            raport.append(temperatures[i]).append(" ");
+        }
+        raport.append("Średnia: %.2f".formatted(getAverageOfTemperatures()))
+                .append(", najcieplej: ")
+                .append(getMaxTemperature())
+                .append(", dni z mrozem: ")
+                .append(getFreezingDays());
+        return raport.toString();
     }
-
 
 
 }
